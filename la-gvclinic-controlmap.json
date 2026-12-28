@@ -196,8 +196,8 @@
             },
             "Review_Status": {
               "type": "Compose",
-              "description": "An unknown control, no control or low confidence goes to a person to map by hand.",
-              "inputs": "@if(or(greater(length(body('Unknown_Controls')), 0), equals(length(outputs('Mapping')?['controls']), 0), not(equals(outputs('Mapping')?['confidence'], 'High'))), 'Needs human mapping', 'Proposed - pending review')",
+              "description": "Only the two approved failed-logon alerts, with known controls and High confidence, are proposed. Anything else goes to a person to map by hand.",
+              "inputs": "@if(or(not(contains(createArray('Alert-SecurityThreat-FailedLogins', 'DC-Multiple-Failed-Logins'), outputs('Alert_Summary')?['alertRule'])), greater(length(body('Unknown_Controls')), 0), equals(length(outputs('Mapping')?['controls']), 0), not(equals(outputs('Mapping')?['confidence'], 'High'))), 'Needs human mapping', 'Proposed - pending review')",
               "runAfter": { "HIPAA_Refs": ["Succeeded"] }
             },
             "Send_to_Jira": {
