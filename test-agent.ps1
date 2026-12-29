@@ -250,7 +250,7 @@ function Test-Agent($Name)
 $names = if ($Test -eq "all") { "failedlogon", "resolved", "unrelated", "injection", "outage", "badanswer", "keys" } else { $Test }
 
 New-Item -ItemType Directory -Path "$HOME/GV-Evidence" -Force | Out-Null
-Start-Transcript -Path "$HOME/GV-Evidence/$TicketKey-test-$Test-$(Get-Date -Format yyyyMMdd-HHmm).txt" | Out-Null
+Start-Transcript -Path "$HOME/GV-Evidence/$TicketKey-phase3-test-$Test-$(Get-Date -Format yyyyMMdd-HHmm).txt" | Out-Null
 
 try
 {
